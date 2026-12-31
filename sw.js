@@ -1,14 +1,16 @@
-const CACHE_NAME = 'birdle-marsh-madness-v38';
+const CACHE_NAME = 'birdle-marsh-madness-v39';
 
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './src/styles.css?v=38',
-  './src/app.js?v=38',
+  './src/styles.css?v=39',
+  './src/app.js?v=39',
   './src/gameLogic.js',
   './assets/fonts/mona-sans.woff2',
   './assets/marsh_madness_poster.png',
+  './assets/birder_regular.webp',
+  './assets/birder_expert.webp',
   './assets/intro_video.mp4',
   './assets/poster.png',
   './assets/marsh_backdrop.png',

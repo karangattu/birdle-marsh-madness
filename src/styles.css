@@ -60,7 +60,7 @@
   --score-record-selected-border: rgba(246, 196, 83, 0.72);
   --score-record-selected-shadow: 0 0 0 1px rgba(246, 196, 83, 0.2), 0 10px 24px rgba(0, 0, 0, 0.22);
   
-  --mode-selector-bg: rgba(6, 19, 17, 0.64);
+  --mode-selector-bg: rgba(6, 19, 17, 0.88);
   --mode-selector-border: rgba(246, 196, 83, 0.2);
   --mode-btn-hover: rgba(255, 255, 255, 0.08);
   
@@ -268,7 +268,12 @@ body {
 
 .mode-button,
 .mode-option {
-  min-width: clamp(124px, 18vw, 168px);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-content: center;
+  column-gap: 10px;
+  flex: 1;
+  min-width: max-content;
   border: 1px solid transparent;
   border-radius: 14px;
   padding: 9px 12px;
@@ -278,6 +283,14 @@ body {
   cursor: pointer;
   text-align: left;
   transition: background 180ms ease, border-color 180ms ease, color 180ms ease, transform 120ms ease;
+}
+
+.mode-portrait {
+  grid-row: span 3;
+  align-self: center;
+  width: clamp(56px, 11vmin, 104px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
 }
 
 .mode-button span,
@@ -893,8 +906,7 @@ body {
 /* ============== BUTTONS ============== */
 .primary-action,
 .ghost-action,
-.bird-button,
-.mode-button {
+.bird-button {
   font: inherit;
   border-radius: 999px;
   cursor: pointer;
@@ -2146,7 +2158,7 @@ body {
     align-items: center;
   }
   .mode-selector { gap: 4px; padding: 4px; }
-  .mode-button { min-width: 94px; padding: 6px 9px; font-size: 0.68rem; }
+  .mode-button { column-gap: 6px; padding: 6px 9px; font-size: 0.68rem; }
   .mode-button small { font-size: 0.58rem; }
   .mode-button strong,
   .mode-option strong { font-size: 0.68rem; }
@@ -2450,7 +2462,8 @@ body {
   .hud-meter strong { font-size: 1rem; }
   .brand-title { font-size: 0.95rem; letter-spacing: 0.5px; }
   .mode-selector { width: min(100%, 360px); }
-  .mode-option { min-width: 0; flex: 1; }
+  .mode-option { min-width: 0; grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .mode-portrait { grid-row: auto; margin-bottom: 5px; }
   .controls-panel { padding: 10px 12px 14px; }
   .bird-buttons { grid-template-columns: repeat(2, 1fr); }
 }

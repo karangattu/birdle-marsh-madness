@@ -26,6 +26,11 @@ test('splash screen lets players choose standard or expert mode', () => {
   assert.match(html, /data-game-mode="standard"/);
   assert.match(html, /data-game-mode="expert"/);
   assert.match(html, /45s, smaller birds/);
+  for (const mode of ['regular', 'expert']) {
+    const portrait = `assets/birder_${mode}.webp`;
+    assert.ok(html.includes(`src="${portrait}"`));
+    assert.ok(serviceWorker.includes(`'./${portrait}'`));
+  }
   assert.match(appSource, /GAME_MODE_ORDER\s*=\s*\[GAME_MODES\.standard, GAME_MODES\.expert\]/);
   assert.match(appSource, /setSelectedMode/);
 });
@@ -284,8 +289,8 @@ test('start and restart paths call unlockAudioContext', () => {
 
 test('game uses one consistent viewing mode', () => {
   assert.doesNotMatch(html, /EnvironmentToggle/);
-  assert.match(html, /src\/styles\.css\?v=38/);
-  assert.match(html, /src\/app\.js\?v=38/);
+  assert.match(html, /src\/styles\.css\?v=39/);
+  assert.match(html, /src\/app\.js\?v=39/);
   assert.match(appSource, /classList\.remove\('outdoor-mode'\)/);
   assert.doesNotMatch(styles, /outdoor-mode/);
   assert.match(appSource, /async function requestWakeLock\(\)/);

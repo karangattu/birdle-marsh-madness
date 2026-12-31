@@ -18,7 +18,7 @@
     <meta name="apple-mobile-web-app-title" content="Marsh Madness" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preload" href="assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="src/styles.css?v=38" />
+    <link rel="stylesheet" href="src/styles.css?v=39" />
   </head>
   <body>
     <main class="app" id="app">
@@ -28,11 +28,13 @@
         <div class="splash-bottom-bar">
           <div class="mode-selector" role="group" aria-label="Choose game mode">
             <button id="modeRegular" class="mode-button mode-option is-selected is-active" type="button" data-game-mode="standard" aria-pressed="true">
+              <img class="mode-portrait" src="assets/birder_regular.webp" alt="" draggable="false" />
               <span>Regular</span>
               <small>60s round</small>
               <strong id="regularModeBest">High score: 0</strong>
             </button>
             <button id="modeExpert" class="mode-button mode-option" type="button" data-game-mode="expert" aria-pressed="false">
+              <img class="mode-portrait" src="assets/birder_expert.webp" alt="" draggable="false" />
               <span>Expert</span>
               <small>45s, smaller birds</small>
               <strong id="expertModeBest">High score: 0</strong>
@@ -291,7 +293,7 @@
     <audio id="tutorialAudio" src="assets/tutorial_sound.mp3" loop preload="auto"></audio>
     <audio id="gameAudio" src="assets/marsh_sounds.mp3" loop preload="auto"></audio>
 
-    <script type="module" src="src/app.js?v=38"></script>
+    <script type="module" src="src/app.js?v=39"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   </body>
 </html>
